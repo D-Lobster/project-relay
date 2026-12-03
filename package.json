@@ -1,9 +1,9 @@
 {
   "name": "project-relay",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": false,
   "type": "module",
-  "description": "Lightweight ChatGPT project handoff plugin.",
+  "description": "Free, lightweight ChatGPT project handoff skill.",
   "scripts": {
     "validate": "node scripts/validate-plugin.mjs",
     "test": "npm run validate"

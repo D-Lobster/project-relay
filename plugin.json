@@ -1,30 +1,64 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "project-relay",
-  "version": "0.1.0",
-  "description": "A lightweight ChatGPT handoff plugin that estimates when a conversation has become large and creates a concise project handoff snapshot.",
+  "version": "0.2.0",
+  "description": "A lightweight ChatGPT skill for qualitative context-capacity warnings and project handoff snapshots.",
   "author": {
-    "name": "D-Lobster"
+    "name": "D-Lobster",
+    "url": "https://github.com/D-Lobster"
   },
-  "homepage": "https://github.com/D-Lobster/project-relay",
+  "homepage": "https://d-lobster.github.io/project-relay/",
   "repository": "https://github.com/D-Lobster/project-relay",
   "license": "MIT",
   "keywords": [
     "chatgpt",
-    "handoff",
+    "project-handoff",
     "context-warning",
-    "project-continuity",
-    "snapshot"
+    "conversation-continuity",
+    "handoff-snapshot",
+    "productivity"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "承序 · Project Relay",
-        "shortDescription": "会话容量预警与项目交接",
-        "longDescription": "在会话信息量较大时估算上下文风险，自动整理项目交接快照，帮助新会话继续工作。不会读取 ChatGPT 内部精确上下文使用率。",
+        "shortDescription": "Project handoff snapshots",
+        "longDescription": "Project Relay helps ChatGPT estimate when a conversation has accumulated substantial project context and prepare a concise handoff snapshot for the next chat. It organizes known project paths, repository URLs, branches and commits, current progress, completed work, confirmed decisions, validation status, open issues, and next steps. It is a skills-only plugin with no developer-operated server, database, account system, analytics, or telemetry. Context risk is estimated qualitatively from information visible to the model; Project Relay cannot read ChatGPT's exact internal token usage or remaining context and cannot guarantee a warning before a conversation reaches its limit. Local file saving depends on the AI host having authorized access to the selected folder.",
         "developerName": "D-Lobster",
+        "category": "Productivity",
         "capabilities": [],
-        "defaultPrompt": "承序，请检查当前会话是否需要容量预警；如果信息量已经较大，请生成项目交接快照。"
+        "websiteURL": "https://d-lobster.github.io/project-relay/",
+        "supportURL": "https://github.com/D-Lobster/project-relay/issues",
+        "privacyPolicyURL": "https://d-lobster.github.io/project-relay/privacy.html",
+        "termsOfServiceURL": "https://d-lobster.github.io/project-relay/terms.html",
+        "defaultPrompt": [
+          "Review this conversation and create a handoff snapshot if it is getting large.",
+          "Create a PROJECT_HANDOFF.md so I can continue this project in a new chat.",
+          "Read this PROJECT_HANDOFF.md and continue the project from the next steps."
+        ],
+        "brandColor": "#00796B",
+        "brandColorDark": "#56E0D1",
+        "composerIcon": "./assets/project-relay-icon.png",
+        "logo": "./assets/project-relay-icon.png"
+      },
+      "review": {
+        "prompts": [
+          "Review this conversation for handoff readiness and prepare a snapshot if the context has become substantial.",
+          "Create a concise PROJECT_HANDOFF.md with the project's current progress, confirmed decisions, test status, and next steps.",
+          "Continue this project from the attached PROJECT_HANDOFF.md without asking me to repeat known information."
+        ],
+        "commerce": false,
+        "commerce_description": "Project Relay is free to use and does not offer paid features, subscriptions, purchases, checkout, or payment processing."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Initial public-directory submission of 承序 · Project Relay. Includes qualitative context-capacity warning guidance, concise project handoff snapshots, local-first save behavior when authorized file access is available, and new-chat takeover instructions. Free, skills-only, with no developer-operated backend or telemetry.",
+        "translations": {
+          "zh-CN": {
+            "subtitle": "会话容量预警与项目交接",
+            "description": "承序帮助 ChatGPT 根据当前会话中可见的信息量和复杂度，定性估算是否需要准备切换新会话，并整理项目交接快照。快照包含本地工程路径、远程仓库地址、分支和 Commit、当前进度、已完成工作、已确认的技术决策、编译测试状态、遗留问题和下一步任务。它是纯 Skill 插件，不包含开发者自建服务器、数据库、账号系统、分析追踪或遥测。承序无法读取 ChatGPT 内部精确 Token 使用量或剩余上下文，也不能保证一定在会话达到上限前提醒。本地文件保存取决于当前 AI 平台是否具备用户授权的文件访问能力。"
+          }
+        }
       }
     }
   }
