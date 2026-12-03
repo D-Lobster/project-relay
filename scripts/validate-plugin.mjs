@@ -1,57 +1,70 @@
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, statSync } from "node:fs";
 
 const fail = (message) => {
-  console.error(`FAIL: ${message}`);
+  console.error("FAIL: " + message);
   process.exitCode = 1;
 };
-
-const manifestPath = new URL("../plugin.json", import.meta.url);
-const skillPath = new URL("../skills/project-handoff/SKILL.md", import.meta.url);
-const agentPath = new URL("../agents/openai.yaml", import.meta.url);
-const templatePath = new URL("../skills/project-handoff/references/handoff-template.md", import.meta.url);
+const root = new URL("../", import.meta.url);
+const read = (relative) => readFileSync(new URL(relative, root), "utf8");
+const has = (relative) => existsSync(new URL(relative, root));
 
 let manifest;
-try {
-  manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-} catch (error) {
-  fail(`plugin.json is not valid JSON: ${error.message}`);
-}
+try { manifest = JSON.parse(read("plugin.json")); }
+catch (error) { fail("plugin.json is not valid JSON: " + error.message); }
 
 if (manifest) {
-  if (manifest.$schema !== "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json") {
-    fail("plugin.json has an unexpected schema declaration");
-  }
+  if (manifest.$schema !== "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json") fail("unexpected schema declaration");
   if (manifest.name !== "project-relay") fail("manifest name must be project-relay");
-  if (!/^\d+\.\d+\.\d+$/.test(manifest.version ?? "")) fail("version must be strict SemVer");
-  const subtitle = manifest.extensions?.["com.openai"]?.interface?.shortDescription ?? "";
-  if (!subtitle.trim()) fail("OpenAI shortDescription is required");
-  if ([...subtitle].length > 30) fail("OpenAI shortDescription must be 30 characters or fewer");
+  if (manifest.version !== "0.3.0") fail("manifest version must be 0.3.0");
+  const ui = manifest.extensions?.["com.openai"]?.interface ?? {};
+  if (!ui.displayName?.trim()) fail("displayName is required");
+  if (!ui.shortDescription?.trim()) fail("shortDescription is required");
+  if ([...ui.shortDescription].length > 30) fail("shortDescription must be 30 characters or fewer");
+  if (!ui.longDescription?.trim()) fail("longDescription is required");
+  if (!["Productivity", "Developer Tools", "Other"].includes(ui.category)) fail("category must be a supported exact title");
+  if (typeof ui.defaultPrompt !== "string" || !ui.defaultPrompt.trim()) fail("defaultPrompt must be a non-empty string");
+  for (const key of ["websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"]) {
+    if (!/^https:\/\//.test(ui[key] ?? "")) fail(key + " must be an absolute HTTPS URL");
+  }
+  if (ui.logo !== "./assets/project-relay-icon.png" || ui.composerIcon !== "./assets/project-relay-icon.png") fail("logo and composerIcon must reference the packaged icon");
+  const publication = manifest.extensions?.["com.openai"]?.publication ?? {};
+  if (!Array.isArray(publication.countries) || publication.countries.length !== 0) fail("countries must be [] for worldwide availability");
+  if (!publication.translations?.["zh-CN"]?.subtitle || !publication.translations?.["zh-CN"]?.description) fail("zh-CN translation is required");
+  if (manifest.extensions?.["com.openai"]?.review?.commerce !== false) fail("commerce must be explicitly false");
 }
-
 for (const [path, label] of [
-  [skillPath, "project-handoff skill"],
-  [agentPath, "agents/openai.yaml"],
-  [templatePath, "handoff template"]
-]) {
-  if (!existsSync(path)) fail(`missing ${label}`);
-}
+  ["skills/project-handoff/SKILL.md", "skill"],
+  ["agents/openai.yaml", "agent metadata"],
+  ["skills/project-handoff/references/handoff-template.md", "handoff template"],
+  ["assets/project-relay-icon.png", "listing icon"],
+  ["GLOBAL_INSTRUCTIONS.md", "global instructions"],
+  [".codex-plugin/plugin.json", "Codex plugin manifest"]
+]) if (!has(path)) fail("missing " + label);
 
-if (existsSync(skillPath)) {
-  const skill = readFileSync(skillPath, "utf8");
-  if (!skill.startsWith("---\n")) fail("skill frontmatter is missing");
+if (has("skills/project-handoff/SKILL.md")) {
+  const skill = read("skills/project-handoff/SKILL.md");
+  if (!skill.replace(/\r\n/g, "\n").startsWith("---\n")) fail("skill frontmatter is missing");
   if (!/^name:\s*project-handoff\s*$/m.test(skill)) fail("skill name does not match its directory");
   if (!/^description:\s*.+$/m.test(skill)) fail("skill description is required");
+  if (!skill.includes("全局适用与自动调用")) fail("global invocation guidance is missing");
 }
-
-if (existsSync(agentPath)) {
-  const agent = readFileSync(agentPath, "utf8");
-  if (!/^\s*allow_implicit_invocation:\s*true\s*$/m.test(agent)) {
-    fail("implicit invocation must be enabled");
-  }
+if (has("agents/openai.yaml") && !/^\s*allow_implicit_invocation:\s*true\s*$/m.test(read("agents/openai.yaml"))) fail("implicit invocation must be enabled");
+if (has("GLOBAL_INSTRUCTIONS.md")) {
+  const instructions = read("GLOBAL_INSTRUCTIONS.md").trim();
+  if (instructions.length > 1500) fail("global instructions exceed 1500 characters (" + instructions.length + ")");
+  if (!instructions.includes("所有普通 ChatGPT 会话")) fail("global instructions must apply to all chats");
 }
-
-if (process.exitCode) {
-  process.exit(process.exitCode);
+if (has("package.json") && manifest) {
+  const pkg = JSON.parse(read("package.json"));
+  if (pkg.version !== manifest.version) fail("package.json and plugin.json versions differ");
 }
-
-console.log("Project Relay package validation passed.");
+if (has("assets/project-relay-icon.png")) {
+  const iconPath = new URL("assets/project-relay-icon.png", root);
+  const size = statSync(iconPath).size;
+  if (size > 5 * 1024 * 1024) fail("icon exceeds 5 MiB");
+  const b = readFileSync(iconPath);
+  if (b.readUInt32BE(0) !== 0x89504e47) fail("icon is not a PNG");
+  if (b.readUInt32BE(16) < 256 || b.readUInt32BE(20) < 256) fail("listing icon must be at least 256x256");
+}
+if (process.exitCode) process.exit(process.exitCode);
+console.log("Project Relay v0.3.0 global continuity package validation passed.");

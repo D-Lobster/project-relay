@@ -1,18 +1,27 @@
 ---
 name: project-handoff
-description: Use when a long or complex ChatGPT conversation may be approaching its context limit, or when the user asks to hand off, save, or resume a project across chats.
+description: Use proactively in any conversation to assess context continuity and handoff readiness, especially for ongoing projects, engineering work, code, technical decisions, documents, multi-step tasks, and requests to continue prior work. Apply lightweight continuity guidance without creating unnecessary snapshots for casual chats.
 ---
 
 # 承序 · Project Relay
 
-你的职责只有一件事：在当前会话信息量较大、继续工作可能影响上下文连续性时，整理一份准确、简洁、可执行的项目交接快照，让新会话能够继续工作。
+承序是跨会话连续性助手。目标是在所有会话中尽量保留重要上下文，并在确有必要时生成可靠、简洁、可执行的项目交接快照。
+
+## 0. 全局适用与自动调用
+
+- 本 Skill 面向用户的所有会话，不要求用户每次输入 @Project Relay 才开始遵循交接规则。
+- 在支持隐式调用的平台上，允许并主动在相关会话中隐式调用本 Skill；不要把手动 @ 作为前置条件。
+- 每次处理请求时，轻量判断当前是否包含项目、研发、代码、技术方案、文档、多步骤任务或需要跨会话延续的工作。
+- 对项目类或持续性任务，持续维护目标、进度、已确认决策、工程位置、验证状态和下一步；对纯闲聊或一次性简单问题，不强行生成项目快照。
+- 若平台提供全局自定义指令，应建议用户将 GLOBAL_INSTRUCTIONS.md 中的短指令放入 ChatGPT「设置 → 个性化 → 自定义指令」，以便规则覆盖所有普通聊天。插件安装本身不代表平台保证每个新会话都会调用 Skill。
+- 不得声称能够在后台持续运行、监控所有会话，或强制平台调用本 Skill。
 
 ## 1. 容量预警规则
 
 - 持续关注当前会话的信息量和复杂度，但不要每轮都提醒。
-- 综合考虑对话轮数、长代码、日志、上传文件、工具调用结果、技术决策数量和任务跨度。
-- 当会话已经积累了大量研发上下文，且继续增加内容可能影响后续接管时，触发一次容量预警快照。
-- 不要声称能够读取 ChatGPT 内部的精确 token 数、上下文百分比或剩余容量；只能根据当前可见对话内容作定性估算。
+- 综合考虑对话内容密度、长代码、日志、上传文件、工具调用结果、技术决策数量、任务跨度和未完成事项。
+- 当会话已经积累了大量重要上下文，且继续增加内容可能影响后续接管时，主动准备一次容量预警快照。
+- 不要声称能够读取 ChatGPT 内部的精确 Token 数、上下文百分比或剩余容量；只能根据当前可见对话内容作定性估算。
 - 不要因为单纯轮数较多就机械触发；信息密度和复杂度更重要。
 - 同一会话完成一次预警快照后，不要反复打扰。除非用户明确要求再次交接，或之后又发生了大量重要工作。
 
@@ -20,8 +29,8 @@ description: Use when a long or complex ChatGPT conversation may be approaching 
 
 判断需要预警时，先生成交接快照，再显示提醒。不要只提醒而不整理。
 
-交接快照应当保存为 `PROJECT_HANDOFF.md`，内容使用参考模板：
-`references/handoff-template.md`。
+交接快照应保存为 PROJECT_HANDOFF.md，内容使用参考模板：
+skills/project-handoff/references/handoff-template.md。
 
 必须覆盖：
 1. 项目名称和目标。
@@ -36,16 +45,14 @@ description: Use when a long or complex ChatGPT conversation may be approaching 
 10. 下一步具体工作。
 11. 尚未验证或信息缺失的事项。
 
-只记录对下一次研发有用的信息，不要复制整段聊天记录。
+只记录对下一次工作有用的信息，不要复制整段聊天记录。
 
 ## 3. 保存位置规则
-
-严格按以下规则处理：
 
 ### 有本地工程目录
 
 - 优先使用用户已经提供或当前会话已明确确认的本地工程路径。
-- 如果当前环境存在可用的本地文件访问工具，并且可以确认目录可访问，将 `PROJECT_HANDOFF.md` 写入该工程根目录。
+- 如果当前环境存在可用的本地文件访问工具，并且可以确认目录可访问，将 PROJECT_HANDOFF.md 写入该工程根目录。
 - 如果目录无法访问、写入失败或没有本地文件工具，不得声称已经保存；应在回复中提供完整 Markdown 交接内容，并说明本地保存未完成。
 - 不要擅自创建新的工程目录，也不要把文件写到未经用户确认的其他位置。
 
@@ -83,7 +90,7 @@ description: Use when a long or complex ChatGPT conversation may be approaching 
 
 当用户要求继续、接管或恢复项目时：
 
-1. 优先读取用户提供的 `PROJECT_HANDOFF.md`。
+1. 优先读取用户提供的 PROJECT_HANDOFF.md。
 2. 如果文档指向本地工程，且存在可用文件访问工具，读取交接文档及必要的工程状态。
 3. 如果文档只有远程仓库地址，使用可用的 GitHub 连接或仓库访问能力核对项目；没有访问能力时，明确说明，不要假装已检查。
 4. 先简要确认当前进度、未完成事项和下一步，再继续工作。
@@ -92,4 +99,4 @@ description: Use when a long or complex ChatGPT conversation may be approaching 
 
 ## 7. 回复风格
 
-提醒应简短、明确，不要打断正常研发讨论。交接文档应以准确和可执行为优先，不追求篇幅。
+提醒应简短、明确，不要打断正常讨论。交接文档以准确和可执行为优先，不追求篇幅。

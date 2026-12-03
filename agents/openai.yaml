@@ -1,7 +1,7 @@
 interface:
   display_name: "承序 · Project Relay"
-  short_description: "会话容量预警与项目交接"
-  default_prompt: "承序，请检查当前会话是否需要容量预警；如果信息量已经较大，请生成项目交接快照。"
+  short_description: "全局会话连续性与项目交接"
+  default_prompt: "承序全局模式：在所有会话中遵循交接规则；对项目和持续任务主动关注上下文连续性，必要时生成交接快照。"
 
 policy:
   allow_implicit_invocation: true

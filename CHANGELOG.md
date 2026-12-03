@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 - 2026-12-03
+
+- Add account-wide ChatGPT Custom Instructions for global continuity rules.
+- Expand implicit-invocation guidance to assess project continuity across relevant conversations without requiring @Project Relay.
+- Clarify the distinction between global instructions, relevance-based skill invocation, and background monitoring.
+- Document local-first and remote-repository fallback behavior in the global setup guide.
+- Preserve qualitative context-risk estimation; no exact token or background monitoring claims.
+
 ## 0.2.0 - 2026-12-03
 
 - Prepare bilingual public-directory metadata (English and Simplified Chinese).

@@ -6,16 +6,22 @@ title: 承序 · Project Relay
 
 **Keep the work. Continue the conversation.**
 
-A lightweight, free, open-source ChatGPT skill for qualitative context-capacity warnings and project handoff snapshots.
+A free, open-source ChatGPT skill for cross-chat continuity, qualitative context-capacity warnings, and project handoff snapshots.
 
-![Project Relay icon](assets/project-relay-icon.png)
+## Make Project Relay global
+
+Installing the plugin makes it available to your account, but does not guarantee that ChatGPT will invoke it in every new conversation. To apply the continuity rules across ordinary chats:
+
+1. Open ChatGPT Settings → Personalization → Custom Instructions.
+2. Copy the contents of [Global Instructions](global-instructions.md) into your Custom Instructions.
+3. Keep Project Relay installed. Its skill allows implicit invocation when relevant, without requiring you to type @Project Relay.
+
+Custom Instructions apply across chats. Plugin invocation remains relevance-based; Project Relay is not a background process and cannot force a skill call in every chat.
 
 ## What it does
 
-Project Relay helps ChatGPT recognize when a conversation has accumulated substantial project context and prepare a concise handoff snapshot for the next chat.
-
-1. **Notice:** estimate context risk from the visible conversation and its complexity.
-2. **Snapshot:** summarize project paths, repository links, progress, decisions, test status, and next steps.
+1. **Notice:** qualitatively assess context risk from the visible conversation and its complexity.
+2. **Snapshot:** summarize known project paths, repository links, progress, decisions, test status, and next steps.
 3. **Continue:** use the handoff document to resume in a new chat.
 
 ## Important limitation
@@ -23,12 +29,6 @@ Project Relay helps ChatGPT recognize when a conversation has accumulated substa
 Project Relay cannot read ChatGPT's exact internal token usage or remaining context. It makes a qualitative estimate from information visible to the model. It is not a background monitor and cannot guarantee a warning before a conversation reaches its limit.
 
 Local file saving depends on the current AI host having authorized access to the selected folder. If no suitable file-access tool is available, the handoff is provided in the conversation.
-
-## 承序是什么
-
-承序是一款轻量的 ChatGPT 会话交接 Skill。它会根据当前对话中可见的信息量和复杂度，估算是否需要准备切换新会话；需要时整理项目交接快照，帮助下一次聊天继续研发。
-
-它只做一件事：保留关键工程上下文，让项目接得上、工作不断档。
 
 ## Privacy and use
 

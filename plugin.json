@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "project-relay",
-  "version": "0.2.0",
-  "description": "A lightweight ChatGPT skill for qualitative context-capacity warnings and project handoff snapshots.",
+  "version": "0.3.0",
+  "description": "A free ChatGPT skill for global conversation continuity, qualitative context-capacity warnings, and project handoff snapshots.",
   "author": {
     "name": "D-Lobster",
     "url": "https://github.com/D-Lobster"
@@ -13,6 +13,7 @@
   "keywords": [
     "chatgpt",
     "project-handoff",
+    "global-instructions",
     "context-warning",
     "conversation-continuity",
     "handoff-snapshot",
@@ -22,8 +23,8 @@
     "com.openai": {
       "interface": {
         "displayName": "承序 · Project Relay",
-        "shortDescription": "Project handoff snapshots",
-        "longDescription": "Project Relay helps ChatGPT estimate when a conversation has accumulated substantial project context and prepare a concise handoff snapshot for the next chat. It organizes known project paths, repository URLs, branches and commits, current progress, completed work, confirmed decisions, validation status, open issues, and next steps. It is a skills-only plugin with no developer-operated server, database, account system, analytics, or telemetry. Context risk is estimated qualitatively from information visible to the model; Project Relay cannot read ChatGPT's exact internal token usage or remaining context and cannot guarantee a warning before a conversation reaches its limit. Local file saving depends on the AI host having authorized access to the selected folder.",
+        "shortDescription": "全局会话连续性与项目交接",
+        "longDescription": "Project Relay provides reusable project continuity rules across ChatGPT chats when the user adds its global instructions to ChatGPT Custom Instructions. Its skill is eligible for implicit invocation when relevant, without requiring an @ mention. It helps estimate context risk qualitatively and prepare project handoff snapshots containing known project paths, repository URLs, branches, commits, progress, decisions, validation status, open issues, and next steps. It has no developer-operated server, database, account system, analytics, or telemetry. It cannot read ChatGPT's exact internal token usage or remaining context, force invocation in every chat, or run as a background monitor. Local file saving depends on the AI host's authorized file-access capability.",
         "developerName": "D-Lobster",
         "category": "Productivity",
         "capabilities": [],
@@ -31,11 +32,7 @@
         "supportURL": "https://github.com/D-Lobster/project-relay/issues",
         "privacyPolicyURL": "https://d-lobster.github.io/project-relay/privacy.html",
         "termsOfServiceURL": "https://d-lobster.github.io/project-relay/terms.html",
-        "defaultPrompt": [
-          "Review this conversation and create a handoff snapshot if it is getting large.",
-          "Create a PROJECT_HANDOFF.md so I can continue this project in a new chat.",
-          "Read this PROJECT_HANDOFF.md and continue the project from the next steps."
-        ],
+        "defaultPrompt": "承序全局模式：在所有会话中遵循交接规则；对项目和持续任务主动关注上下文连续性，必要时生成交接快照。",
         "brandColor": "#00796B",
         "brandColorDark": "#56E0D1",
         "composerIcon": "./assets/project-relay-icon.png",
@@ -43,7 +40,7 @@
       },
       "review": {
         "prompts": [
-          "Review this conversation for handoff readiness and prepare a snapshot if the context has become substantial.",
+          "Review this conversation for project continuity and context handoff readiness. Use the skill implicitly when relevant, without requiring an @ mention.",
           "Create a concise PROJECT_HANDOFF.md with the project's current progress, confirmed decisions, test status, and next steps.",
           "Continue this project from the attached PROJECT_HANDOFF.md without asking me to repeat known information."
         ],
@@ -52,11 +49,11 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Initial public-directory submission of 承序 · Project Relay. Includes qualitative context-capacity warning guidance, concise project handoff snapshots, local-first save behavior when authorized file access is available, and new-chat takeover instructions. Free, skills-only, with no developer-operated backend or telemetry.",
+        "release_notes": "Project Relay v0.3.0 adds global ChatGPT Custom Instructions for cross-chat continuity and expands implicit-invocation guidance for relevant project conversations. It does not claim guaranteed plugin invocation, background monitoring, or exact token measurement. Free, skills-only, and no developer-operated backend.",
         "translations": {
           "zh-CN": {
-            "subtitle": "会话容量预警与项目交接",
-            "description": "承序帮助 ChatGPT 根据当前会话中可见的信息量和复杂度，定性估算是否需要准备切换新会话，并整理项目交接快照。快照包含本地工程路径、远程仓库地址、分支和 Commit、当前进度、已完成工作、已确认的技术决策、编译测试状态、遗留问题和下一步任务。它是纯 Skill 插件，不包含开发者自建服务器、数据库、账号系统、分析追踪或遥测。承序无法读取 ChatGPT 内部精确 Token 使用量或剩余上下文，也不能保证一定在会话达到上限前提醒。本地文件保存取决于当前 AI 平台是否具备用户授权的文件访问能力。"
+            "subtitle": "全局会话连续性与项目交接",
+            "description": "承序通过 ChatGPT 全局自定义指令，让项目连续性规则适用于普通会话；配合可隐式调用的 Skill，在项目研发、代码、技术方案、文档和多步骤任务中主动关注上下文风险，并在必要时生成 PROJECT_HANDOFF.md。支持本地工程优先、远程仓库回退，记录已确认决策、进度、验证状态和下一步。插件不提供后台监控，也不能读取精确 Token 或保证每个会话都调用 Skill；全局规则需用户将随包提供的指令复制到 ChatGPT 自定义指令。"
           }
         }
       }
