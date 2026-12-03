@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "project-relay",
+  "version": "0.1.0",
+  "description": "A lightweight ChatGPT handoff plugin that estimates when a conversation has become large and creates a concise project handoff snapshot.",
+  "author": {
+    "name": "D-Lobster"
+  },
+  "homepage": "https://github.com/D-Lobster/project-relay",
+  "repository": "https://github.com/D-Lobster/project-relay",
+  "license": "MIT",
+  "keywords": [
+    "chatgpt",
+    "handoff",
+    "context-warning",
+    "project-continuity",
+    "snapshot"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "承序 · Project Relay",
+        "shortDescription": "会话容量预警与项目交接",
+        "longDescription": "在会话信息量较大时估算上下文风险，自动整理项目交接快照，帮助新会话继续工作。不会读取 ChatGPT 内部精确上下文使用率。",
+        "developerName": "D-Lobster",
+        "capabilities": [],
+        "defaultPrompt": "承序，请检查当前会话是否需要容量预警；如果信息量已经较大，请生成项目交接快照。"
+      }
+    }
+  }
+}
