@@ -15,7 +15,7 @@ catch (error) { fail("plugin.json is not valid JSON: " + error.message); }
 if (manifest) {
   if (manifest.$schema !== "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json") fail("unexpected schema declaration");
   if (manifest.name !== "project-relay") fail("manifest name must be project-relay");
-  if (manifest.version !== "0.3.0") fail("manifest version must be 0.3.0");
+  if (manifest.version !== "0.4.0") fail("manifest version must be 0.4.0");
   const ui = manifest.extensions?.["com.openai"]?.interface ?? {};
   if (!ui.displayName?.trim()) fail("displayName is required");
   if (!ui.shortDescription?.trim()) fail("shortDescription is required");
@@ -46,17 +46,25 @@ if (has("skills/project-handoff/SKILL.md")) {
   if (!skill.replace(/\r\n/g, "\n").startsWith("---\n")) fail("skill frontmatter is missing");
   if (!/^name:\s*project-handoff\s*$/m.test(skill)) fail("skill name does not match its directory");
   if (!/^description:\s*.+$/m.test(skill)) fail("skill description is required");
-  if (!skill.includes("全局适用与自动调用")) fail("global invocation guidance is missing");
+  if (!skill.includes("立即生成或更新 PROJECT_HANDOFF.md")) fail("AMBER must create a full handoff before RED");
+  for (const heading of ["每轮轻量检查", "提前预警策略", "RED — 立即交接", "新会话接管提示词"]) {
+    if (!skill.includes(heading)) fail("missing skill guidance: " + heading);
+  }
 }
 if (has("agents/openai.yaml") && !/^\s*allow_implicit_invocation:\s*true\s*$/m.test(read("agents/openai.yaml"))) fail("implicit invocation must be enabled");
 if (has("GLOBAL_INSTRUCTIONS.md")) {
   const instructions = read("GLOBAL_INSTRUCTIONS.md").trim();
   if (instructions.length > 1500) fail("global instructions exceed 1500 characters (" + instructions.length + ")");
   if (!instructions.includes("所有普通 ChatGPT 会话")) fail("global instructions must apply to all chats");
+  if (!instructions.includes("新会话接管提示词")) fail("global instructions must require a takeover prompt");
 }
 if (has("package.json") && manifest) {
   const pkg = JSON.parse(read("package.json"));
   if (pkg.version !== manifest.version) fail("package.json and plugin.json versions differ");
+}
+if (has(".codex-plugin/plugin.json") && manifest) {
+  const codex = JSON.parse(read(".codex-plugin/plugin.json"));
+  if (codex.version !== manifest.version) fail("Codex and OpenAI manifest versions differ");
 }
 if (has("assets/project-relay-icon.png")) {
   const iconPath = new URL("assets/project-relay-icon.png", root);
@@ -67,4 +75,4 @@ if (has("assets/project-relay-icon.png")) {
   if (b.readUInt32BE(16) < 256 || b.readUInt32BE(20) < 256) fail("listing icon must be at least 256x256");
 }
 if (process.exitCode) process.exit(process.exitCode);
-console.log("Project Relay v0.3.0 global continuity package validation passed.");
+console.log("Project Relay v0.4.0 early-warning and handoff validation passed.");

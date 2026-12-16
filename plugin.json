@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "project-relay",
-  "version": "0.3.0",
-  "description": "A free ChatGPT skill for global conversation continuity, qualitative context-capacity warnings, and project handoff snapshots.",
+  "version": "0.4.0",
+  "description": "A free ChatGPT skill for early context-risk warnings, continuity checkpoints, and actionable project handoffs.",
   "author": {
     "name": "D-Lobster",
     "url": "https://github.com/D-Lobster"
@@ -17,6 +17,7 @@
     "context-warning",
     "conversation-continuity",
     "handoff-snapshot",
+    "early-warning",
     "productivity"
   ],
   "extensions": {
@@ -24,7 +25,7 @@
       "interface": {
         "displayName": "承序 · Project Relay",
         "shortDescription": "全局会话连续性与项目交接",
-        "longDescription": "Project Relay provides reusable project continuity rules across ChatGPT chats when the user adds its global instructions to ChatGPT Custom Instructions. Its skill is eligible for implicit invocation when relevant, without requiring an @ mention. It helps estimate context risk qualitatively and prepare project handoff snapshots containing known project paths, repository URLs, branches, commits, progress, decisions, validation status, open issues, and next steps. It has no developer-operated server, database, account system, analytics, or telemetry. It cannot read ChatGPT's exact internal token usage or remaining context, force invocation in every chat, or run as a background monitor. Local file saving depends on the AI host's authorized file-access capability.",
+        "longDescription": "Project Relay helps preserve ongoing work across ChatGPT chats. It performs lightweight continuity checks, applies GREEN/AMBER/RED qualitative context-risk criteria, creates phase checkpoints, and prepares PROJECT_HANDOFF.md plus a copy-ready new-chat takeover prompt. It cannot inspect exact ChatGPT token usage or remaining context, guarantee invocation, run as a background monitor, or automatically create a new chat. Local file saving depends on the AI host's authorized file-access capability.",
         "developerName": "D-Lobster",
         "category": "Productivity",
         "capabilities": [],
@@ -32,7 +33,7 @@
         "supportURL": "https://github.com/D-Lobster/project-relay/issues",
         "privacyPolicyURL": "https://d-lobster.github.io/project-relay/privacy.html",
         "termsOfServiceURL": "https://d-lobster.github.io/project-relay/terms.html",
-        "defaultPrompt": "承序全局模式：在所有会话中遵循交接规则；对项目和持续任务主动关注上下文连续性，必要时生成交接快照。",
+        "defaultPrompt": "承序全局模式：对持续项目主动检查上下文风险；提前建立检查点，必要时生成 PROJECT_HANDOFF.md 和新会话接管提示词。",
         "brandColor": "#00796B",
         "brandColorDark": "#56E0D1",
         "composerIcon": "./assets/project-relay-icon.png",
@@ -40,20 +41,20 @@
       },
       "review": {
         "prompts": [
-          "Review this conversation for project continuity and context handoff readiness. Use the skill implicitly when relevant, without requiring an @ mention.",
-          "Create a concise PROJECT_HANDOFF.md with the project's current progress, confirmed decisions, test status, and next steps.",
-          "Continue this project from the attached PROJECT_HANDOFF.md without asking me to repeat known information."
+          "Review this conversation for early context risk. If needed, create a checkpoint and a complete new-chat handoff.",
+          "Create PROJECT_HANDOFF.md and a copy-ready new-chat takeover prompt with verified project state.",
+          "Continue this project from the handoff, verify the current repository state, and resume the next task."
         ],
         "commerce": false,
         "commerce_description": "Project Relay is free to use and does not offer paid features, subscriptions, purchases, checkout, or payment processing."
       },
       "publication": {
         "countries": [],
-        "release_notes": "Project Relay v0.3.0 adds global ChatGPT Custom Instructions for cross-chat continuity and expands implicit-invocation guidance for relevant project conversations. It does not claim guaranteed plugin invocation, background monitoring, or exact token measurement. Free, skills-only, and no developer-operated backend.",
+        "release_notes": "Project Relay v0.4.0 adds explicit GREEN/AMBER/RED early-warning criteria, per-turn continuity checks, phase checkpoints, and a required copy-ready new-chat takeover prompt. It remains skills-only and does not claim exact token monitoring, guaranteed invocation, background execution, or automatic chat creation.",
         "translations": {
           "zh-CN": {
             "subtitle": "全局会话连续性与项目交接",
-            "description": "承序通过 ChatGPT 全局自定义指令，让项目连续性规则适用于普通会话；配合可隐式调用的 Skill，在项目研发、代码、技术方案、文档和多步骤任务中主动关注上下文风险，并在必要时生成 PROJECT_HANDOFF.md。支持本地工程优先、远程仓库回退，记录已确认决策、进度、验证状态和下一步。插件不提供后台监控，也不能读取精确 Token 或保证每个会话都调用 Skill；全局规则需用户将随包提供的指令复制到 ChatGPT 自定义指令。"
+            "description": "承序通过全局自定义指令和 Skill 主动检查持续项目的上下文风险，采用 GREEN/AMBER/RED 定性预警，提前建立阶段检查点；达到风险条件时生成 PROJECT_HANDOFF.md 和可复制的新会话接管提示词。不能读取精确 Token、保证每轮调用、后台监控或自动创建新会话。"
           }
         }
       }
