@@ -2,32 +2,32 @@
 
 **Keep the work. Continue the conversation.**
 
-A lightweight, free, open-source ChatGPT skill for cross-chat continuity, qualitative context-capacity warnings, and project handoff snapshots.
+A free, open-source ChatGPT skill for cross-chat continuity, early context-risk warnings, and actionable project handoffs.
 
 ## Global mode (recommended)
 
-Installing a plugin makes it available to your ChatGPT account, but does not guarantee that ChatGPT will invoke it in every new conversation. To make the handoff rules apply across ordinary chats:
+Installing a plugin makes it available to your ChatGPT account, but does not guarantee that ChatGPT will invoke it in every new conversation. To improve continuity coverage across ordinary chats:
 
 1. Open ChatGPT Settings → Personalization → Custom Instructions.
 2. Paste the contents of GLOBAL_INSTRUCTIONS.md into your custom instructions.
-3. Keep Project Relay installed. Its skill allows implicit invocation, so ChatGPT can select it when relevant without requiring you to type @Project Relay.
-
-Custom Instructions apply across chats. Plugin implicit invocation is relevance-based and is not a guaranteed background process. Project Relay does not run in the background, force plugin invocation, or monitor exact token usage.
+3. Keep Project Relay installed. Its skill is eligible for implicit invocation when relevant.
 
 ## What it does
 
-- Global continuity rules: lightweight awareness of ongoing work across chats when the global instructions are enabled.
-- Context warning: estimate when a conversation has accumulated substantial project context.
-- Handoff snapshot: prepare a concise PROJECT_HANDOFF.md with project paths, repository URL, branch/commit, progress, confirmed decisions, validation status, open issues, and next steps.
-- Local-first: save to the known local project root only when the current AI host has authorized file access.
-- Remote-only fallback: record the repository URL and known revision details; provide the handoff content in the conversation.
-- New-chat takeover: read the handoff and continue from the next steps.
+- **Per-turn continuity check:** assess ongoing work before composing a response.
+- **Early warning:** use GREEN / AMBER / RED qualitative criteria instead of waiting for a session-limit warning.
+- **Phase checkpoints:** preserve important decisions and evidence at meaningful project boundaries.
+- **Actionable handoff:** create PROJECT_HANDOFF.md and a copy-ready new-chat takeover prompt.
+- **Local-first:** save to the confirmed project root only when authorized file access is available, then read back to verify.
+- **New-chat recovery:** compare the handoff with actual source, Git state, and test evidence before continuing.
 
-## Important limitations
+## Warning model
 
-Project Relay cannot read ChatGPT's exact internal token count, context percentage, or remaining capacity. It makes a qualitative estimate from information visible to the model. It is not a background monitor and cannot guarantee a warning before a conversation reaches its limit.
+- **GREEN:** continue normally.
+- **AMBER:** multiple risk signals exist; write PROJECT_HANDOFF.md and a copy-ready prompt, then advise preparing a new chat.
+- **RED:** the platform warns that the chat cannot continue, content is truncated, or the current context is no longer reliable; prioritize a full handoff.
 
-A skill cannot independently write to arbitrary local folders. Saving a file depends on the current AI host and its authorized file-access tools. If no suitable file tool is available, the skill must provide the complete Markdown handoff and must not claim it was saved.
+The warning is qualitative, not a token meter. Project Relay cannot access ChatGPT's exact internal token count, context percentage, or remaining capacity. It is not a background monitor, cannot guarantee skill invocation, and cannot automatically create a new chat. It reduces risk through repeated lightweight checks and earlier checkpoints; it cannot guarantee a warning before the platform limit.
 
 ## Privacy
 
