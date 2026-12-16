@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 - 2026-12-16
+
+- Replace vague context-risk reminders with explicit GREEN / AMBER / RED early-warning criteria.
+- Require per-turn lightweight continuity checks for ongoing project and multi-step conversations.
+- Add phase-boundary checkpoint triggers so important state is saved before context becomes critical.
+- Require both PROJECT_HANDOFF.md and a copy-ready new-chat takeover prompt for AMBER/RED handoffs.
+- Define RED behavior for platform length warnings, truncation, and inability to continue.
+- Clarify that the skill cannot inspect exact ChatGPT capacity, run in the background, guarantee invocation, or create a new chat.
+
 ## 0.3.0 - 2026-12-03
 
 - Add account-wide ChatGPT Custom Instructions for global continuity rules.
