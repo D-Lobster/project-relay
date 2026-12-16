@@ -1,19 +1,19 @@
 {
   "interface": {
     "capabilities": [],
-    "defaultPrompt": "承序全局模式：在所有会话中遵循交接规则；对项目和持续任务主动关注上下文连续性，必要时生成交接快照。",
-    "developerName": "danile",
+    "defaultPrompt": "承序全局模式：对持续项目主动检查上下文风险；提前建立检查点，必要时生成 PROJECT_HANDOFF.md 和新会话接管提示词。",
+    "developerName": "D-Lobster",
     "displayName": "承序 · Project Relay",
-    "longDescription": "通过 ChatGPT 全局自定义指令，让承序交接规则适用于所有普通会话；插件 Skill 在相关项目任务中允许隐式调用，不要求每次手动 @。帮助估算会话上下文风险并生成项目交接快照。不能读取精确 Token、强制每个会话调用插件或在后台监控。",
+    "longDescription": "通过全局自定义指令和 Skill 主动检查持续项目的上下文风险，采用 GREEN/AMBER/RED 定性预警，提前建立阶段检查点；达到风险条件时生成 PROJECT_HANDOFF.md 和可复制的新会话接管提示词。不能读取精确 Token、保证每轮调用、后台监控或自动创建新会话。",
     "shortDescription": "全局会话连续性与项目交接",
     "category": "Other"
   },
   "name": "project-relay",
-  "version": "0.3.0",
-  "description": "A free ChatGPT global conversation continuity and project handoff skill.",
+  "version": "0.4.0",
+  "description": "A free ChatGPT skill for early context-risk warnings and actionable project handoffs.",
   "author": {
-    "name": "danile",
-    "email": "hk6nqscn4x@privaterelay.appleid.com"
+    "name": "D-Lobster",
+    "url": "https://github.com/D-Lobster"
   },
   "keywords": [
     "chatgpt",
@@ -21,7 +21,8 @@
     "context-warning",
     "global-instructions",
     "project-continuity",
-    "snapshot"
+    "snapshot",
+    "early-warning"
   ],
   "homepage": "https://github.com/D-Lobster/project-relay",
   "repository": "https://github.com/D-Lobster/project-relay",
